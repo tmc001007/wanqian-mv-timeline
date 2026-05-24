@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="演员万茜音乐视频时间轴，按作品与现场时间正序排列。"
+    />
+    <title>万茜音乐视频时间轴</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__media" id="heroMedia" aria-hidden="true"></div>
+      <div class="hero__shade"></div>
+      <div class="hero__inner">
+        <p class="eyebrow">Regina Wan · Music Video Archive</p>
+        <h1>万茜音乐视频时间轴</h1>
+        <div class="stats" aria-label="视频统计">
+          <span><strong id="statCount">410</strong> 个视频</span>
+          <span><strong id="statYears">2002-2026</strong></span>
+          <span><strong id="statSize">约 24GB</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="筛选">
+        <div class="toolbar__inner">
+          <label class="search">
+            <span>搜索</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="歌名、节目、年份"
+              autocomplete="off"
+            />
+          </label>
+          <label class="select">
+            <span>年份</span>
+            <select id="yearSelect">
+              <option value="all">全部</option>
+            </select>
+          </label>
+          <div class="view-toggle" role="group" aria-label="视图">
+            <button class="is-active" type="button" data-view="grid">网格</button>
+            <button type="button" data-view="timeline">时间轴</button>
+          </div>
+          <a
+            class="source-link"
+            href="https://pan.baidu.com/s/13FFk3WF0L5ZrCS9-ngNnCw?pwd=0514#/home/%2F/%2F%E4%B8%87%E8%8C%9C%20Regina%2F%E9%9F%B3%E4%B9%90%2F%E6%AD%8C%E6%89%8B%E4%B8%87%E8%8C%9C%E9%9F%B3%E4%B9%90%E8%A7%86%E9%A2%91%E5%90%88%E9%9B%86"
+            target="_blank"
+            rel="noreferrer"
+            >网盘入口</a
+          >
+        </div>
+      </section>
+
+      <section class="results" aria-live="polite">
+        <div class="results__head">
+          <h2>时间正序</h2>
+          <p id="resultCount">410 个条目</p>
+        </div>
+        <div class="video-grid" id="videoGrid"></div>
+        <p class="empty" id="emptyState" hidden>没有匹配条目</p>
+      </section>
+    </main>
+
+    <dialog class="modal" id="detailDialog">
+      <article class="modal__panel">
+        <button class="modal__close" type="button" id="closeDialog" aria-label="关闭">
+          ×
+        </button>
+        <img id="dialogThumb" alt="" />
+        <div class="modal__content">
+          <p class="modal__date" id="dialogDate"></p>
+          <h3 id="dialogTitle"></h3>
+          <dl>
+            <div>
+              <dt>文件名</dt>
+              <dd id="dialogFilename"></dd>
+            </div>
+            <div>
+              <dt>大小</dt>
+              <dd id="dialogSize"></dd>
+            </div>
+            <div>
+              <dt>格式</dt>
+              <dd id="dialogExt"></dd>
+            </div>
+          </dl>
+          <div class="modal__actions">
+            <a id="dialogSource" href="#" target="_blank" rel="noreferrer">打开网盘</a>
+            <button type="button" id="copyFilename">复制文件名</button>
+          </div>
+        </div>
+      </article>
+    </dialog>
+
+    <script src="data.js" charset="utf-8"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
